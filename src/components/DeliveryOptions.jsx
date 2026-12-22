@@ -16,7 +16,20 @@ function DeliveryOptions({ delivery, onChange }) {
                 onChange={() => onChange({ type: 'courier' })}
                 /> Курьер
             </label>
+            <br />
             
+            {delivery.type === 'pickup' && (
+                <select
+                value={delivery.point || ''}
+                onChange={(e) => onChange({ point: e.target.value })}
+                >
+                    <option value="">Выберите пункт</option>
+                    <option value="ТЦ Мега">ТЦ Мега</option>
+                    <option value="ул. Ленина 10">ул. Ленина 10</option>
+                    <option value="пр. Мира 25">пр. Мира 25</option>
+                </select>
+            )}
+
             {delivery.type === 'courier' && (
                 <div>
                     <input 
@@ -33,18 +46,6 @@ function DeliveryOptions({ delivery, onChange }) {
                         /> Подарочная упаковка (+100 ₽)
                     </label>
                 </div>
-            )}
-
-            {delivery.type === 'pickup' && (
-                <select
-                value={delivery.point || ''}
-                onChange={(e) => onChange({ point: e.target.value })}
-                >
-                    <option value="">Выберите пункт</option>
-                    <option value="ТЦ Мега">ТЦ Мега</option>
-                    <option value="ул. Ленина 10">ул. Ленина 10</option>
-                    <option value="пр. Мира 25">пр. Мира 25</option>
-                </select>
             )}
         </div>
     );
