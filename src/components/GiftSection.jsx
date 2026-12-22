@@ -1,4 +1,4 @@
-function GiftSection({isGift, giftOptions, onChange }) {
+function GiftSection({isGift, giftNote, onChange }) {
     return (
         <div style={{ margin: '16px 0' }}>
             <label>
